@@ -1,0 +1,39 @@
+ 
+ -------------- celery@JAYANARAYAN v5.4.0 (opalescent)
+--- ***** ----- 
+-- ******* ---- Windows-11-10.0.26200-SP0 2026-04-27 19:49:57
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         backend.app:0x282e1d16d20
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 32 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . jobs.csv_export.generate_patient_csv_export
+  . jobs.daily_reminder.send_daily_reminders
+  . jobs.monthly_report.send_monthly_reports
+
+[2026-04-27 19:49:57,560: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-27 19:49:57,565: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-04-27 19:49:57,565: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-27 19:49:57,842: INFO/MainProcess] mingle: searching for neighbors
+[2026-04-27 19:49:58,856: INFO/MainProcess] mingle: all alone
+[2026-04-27 19:49:58,862: INFO/MainProcess] celery@JAYANARAYAN ready.
+[2026-04-27 19:49:59,040: INFO/MainProcess] Task jobs.daily_reminder.send_daily_reminders[ccd99ffe-0424-4e50-82cb-4b8f9f42138c] received
+[2026-04-27 19:49:59,060: INFO/MainProcess] Task jobs.daily_reminder.send_daily_reminders[ccd99ffe-0424-4e50-82cb-4b8f9f42138c] succeeded in 0.014999999999417923s: {'sent_reminders': 0}

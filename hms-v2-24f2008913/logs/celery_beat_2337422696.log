@@ -1,0 +1,3 @@
+[2026-04-09 12:25:31,360: INFO/MainProcess] beat: Starting...
+[2026-04-09 12:25:31,403: INFO/MainProcess] Scheduler: Sending due task daily-reminder-8am (jobs.daily_reminder.send_daily_reminders)
+[2026-04-09 13:59:41,670: INFO/MainProcess] Scheduler: Sending due task daily-reminder-8am (jobs.daily_reminder.send_daily_reminders)

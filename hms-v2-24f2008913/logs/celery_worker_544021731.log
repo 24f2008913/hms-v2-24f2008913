@@ -1,0 +1,169 @@
+ 
+ -------------- celery@JAYANARAYAN v5.4.0 (opalescent)
+--- ***** ----- 
+-- ******* ---- Windows-11-10.0.26200-SP0 2026-04-10 09:11:55
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         backend.app:0x1217bfe2f60
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 32 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . jobs.csv_export.generate_patient_csv_export
+  . jobs.daily_reminder.send_daily_reminders
+  . jobs.monthly_report.send_monthly_reports
+
+[2026-04-10 09:11:55,306: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-10 09:11:55,313: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-04-10 09:11:55,313: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-10 09:11:55,338: INFO/MainProcess] mingle: searching for neighbors
+[2026-04-10 09:11:56,351: INFO/MainProcess] mingle: all alone
+[2026-04-10 09:11:56,369: INFO/MainProcess] celery@JAYANARAYAN ready.
+[2026-04-10 09:57:28,568: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[d64528f9-3545-4dc4-9ea8-fbfc6653975d] received
+[2026-04-10 09:57:49,710: ERROR/MainProcess] Task jobs.csv_export.generate_patient_csv_export[d64528f9-3545-4dc4-9ea8-fbfc6653975d] raised unexpected: TimeoutError(10060, 'A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond', None, 10060, None)
+Traceback (most recent call last):
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\app\trace.py", line 453, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\celery_worker.py", line 32, in __call__
+    return self.run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\jobs\csv_export.py", line 69, in generate_patient_csv_export
+    mail.send(
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 144, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 852, in create_connection
+    raise exceptions[0]
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 837, in create_connection
+    sock.connect(sa)
+TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+[2026-04-10 09:57:49,711: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[e12d8969-0e28-404b-b510-88caef936e8e] received
+[2026-04-10 09:58:10,764: ERROR/MainProcess] Task jobs.csv_export.generate_patient_csv_export[e12d8969-0e28-404b-b510-88caef936e8e] raised unexpected: TimeoutError(10060, 'A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond', None, 10060, None)
+Traceback (most recent call last):
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\app\trace.py", line 453, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\celery_worker.py", line 32, in __call__
+    return self.run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\jobs\csv_export.py", line 69, in generate_patient_csv_export
+    mail.send(
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 144, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 852, in create_connection
+    raise exceptions[0]
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 837, in create_connection
+    sock.connect(sa)
+TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+[2026-04-10 10:42:06,971: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[8dbe5863-ff3d-4511-8bc4-8c766890d0d0] received
+[2026-04-10 10:42:28,029: ERROR/MainProcess] Task jobs.csv_export.generate_patient_csv_export[8dbe5863-ff3d-4511-8bc4-8c766890d0d0] raised unexpected: TimeoutError(10060, 'A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond', None, 10060, None)
+Traceback (most recent call last):
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\app\trace.py", line 453, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\celery_worker.py", line 32, in __call__
+    return self.run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\jobs\csv_export.py", line 69, in generate_patient_csv_export
+    mail.send(
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 144, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 852, in create_connection
+    raise exceptions[0]
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 837, in create_connection
+    sock.connect(sa)
+TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+[2026-04-10 10:42:39,963: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[4494d40c-1e53-4e14-a0f8-3170142f7c9d] received
+[2026-04-10 10:43:01,018: ERROR/MainProcess] Task jobs.csv_export.generate_patient_csv_export[4494d40c-1e53-4e14-a0f8-3170142f7c9d] raised unexpected: TimeoutError(10060, 'A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond', None, 10060, None)
+Traceback (most recent call last):
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\app\trace.py", line 453, in trace_task
+    R = retval = fun(*args, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\celery_worker.py", line 32, in __call__
+    return self.run(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\backend\jobs\csv_export.py", line 69, in generate_patient_csv_export
+    mail.send(
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 539, in send
+    with self.connect() as connection:
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 127, in __enter__
+    self.host = self.configure_host()
+                ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\flask_mail\__init__.py", line 144, in configure_host
+    host = smtplib.SMTP(self.mail.server, self.mail.port)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 255, in __init__
+    (code, msg) = self.connect(host, port)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 341, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\smtplib.py", line 312, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 852, in create_connection
+    raise exceptions[0]
+  File "C:\Users\JAYAN\anaconda3\Lib\socket.py", line 837, in create_connection
+    sock.connect(sa)
+TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond

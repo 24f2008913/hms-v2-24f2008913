@@ -1,0 +1,51 @@
+ 
+ -------------- celery@JAYANARAYAN v5.4.0 (opalescent)
+--- ***** ----- 
+-- ******* ---- Windows-11-10.0.26200-SP0 2026-04-09 21:57:12
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         backend.app:0x2729be69ca0
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 32 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . jobs.csv_export.generate_patient_csv_export
+  . jobs.daily_reminder.send_daily_reminders
+  . jobs.monthly_report.send_monthly_reports
+
+[2026-04-09 21:57:12,764: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-09 21:57:12,773: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-04-09 21:57:12,773: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-09 21:57:12,775: INFO/MainProcess] mingle: searching for neighbors
+[2026-04-09 21:57:14,174: INFO/MainProcess] mingle: all alone
+[2026-04-09 21:57:14,191: INFO/MainProcess] celery@JAYANARAYAN ready.
+[2026-04-09 22:32:34,269: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[0c855c82-c861-4fbc-8e5d-159828d72aeb] received
+[2026-04-09 22:32:38,095: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[0c855c82-c861-4fbc-8e5d-159828d72aeb] succeeded in 3.811999999999898s: {'download_link': '/exports/patient_11_appointments_20260409170234.csv', 'filename': 'patient_11_appointments_20260409170234.csv'}
+[2026-04-09 22:32:42,519: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[26e8b07c-01b0-4eac-b941-298c80a940f6] received
+[2026-04-09 22:32:45,912: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[26e8b07c-01b0-4eac-b941-298c80a940f6] succeeded in 3.405999999999949s: {'download_link': '/exports/patient_10_appointments_20260409170242.csv', 'filename': 'patient_10_appointments_20260409170242.csv'}
+[2026-04-09 22:36:20,592: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[95b589a0-abb3-44ab-9c64-4099c725231c] received
+[2026-04-09 22:36:23,659: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[95b589a0-abb3-44ab-9c64-4099c725231c] succeeded in 3.063000000000102s: {'download_link': '/exports/patient_1_appointments_20260409170620.csv', 'filename': 'patient_1_appointments_20260409170620.csv'}
+[2026-04-09 22:38:04,915: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[363f3c8c-7afd-4535-b6c2-a7426055bfac] received
+[2026-04-09 22:38:08,032: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[363f3c8c-7afd-4535-b6c2-a7426055bfac] succeeded in 3.1100000000001273s: {'download_link': '/exports/patient_12_appointments_20260409170804.csv', 'filename': 'patient_12_appointments_20260409170804.csv'}
+[2026-04-09 22:41:57,734: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[d90ec92b-c027-48ae-922c-a50fb6a837f4] received
+[2026-04-09 22:42:00,857: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[d90ec92b-c027-48ae-922c-a50fb6a837f4] succeeded in 3.125s: {'download_link': '/exports/patient_1_appointments_20260409171157.csv', 'filename': 'patient_1_appointments_20260409171157.csv'}
+[2026-04-09 22:48:30,464: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[4fb878c5-9857-4671-89ad-7acd38f31a8d] received
+[2026-04-09 22:48:33,831: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[4fb878c5-9857-4671-89ad-7acd38f31a8d] succeeded in 3.3590000000003783s: {'download_link': '/exports/patient_11_appointments_20260409171830.csv', 'filename': 'patient_11_appointments_20260409171830.csv'}
+[2026-04-09 22:49:43,098: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[f3be0944-9265-40d1-9fad-cd213b728080] received
+[2026-04-09 22:49:46,394: INFO/MainProcess] Task jobs.csv_export.generate_patient_csv_export[f3be0944-9265-40d1-9fad-cd213b728080] succeeded in 3.280999999999949s: {'download_link': '/exports/patient_1_appointments_20260409171943.csv', 'filename': 'patient_1_appointments_20260409171943.csv'}

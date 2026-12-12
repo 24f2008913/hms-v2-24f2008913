@@ -1,0 +1,37 @@
+ 
+ -------------- celery@JAYANARAYAN v5.4.0 (opalescent)
+--- ***** ----- 
+-- ******* ---- Windows-11-10.0.26200-SP0 2026-04-08 09:28:49
+- *** --- * --- 
+- ** ---------- [config]
+- ** ---------- .> app:         backend.app:0x2bfd6152030
+- ** ---------- .> transport:   redis://localhost:6379/0
+- ** ---------- .> results:     redis://localhost:6379/0
+- *** --- * --- .> concurrency: 32 (solo)
+-- ******* ---- .> task events: OFF (enable -E to monitor tasks in this worker)
+--- ***** ----- 
+ -------------- [queues]
+                .> celery           exchange=celery(direct) key=celery
+                
+
+[tasks]
+  . jobs.csv_export.generate_patient_csv_export
+  . jobs.daily_reminder.send_daily_reminders
+  . jobs.monthly_report.send_monthly_reports
+
+[2026-04-08 09:28:49,369: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-08 09:28:49,375: INFO/MainProcess] Connected to redis://localhost:6379/0
+[2026-04-08 09:28:49,375: WARNING/MainProcess] C:\Users\JAYAN\Downloads\mad2 project\hms-v2-24f2008913\.venv\Lib\site-packages\celery\worker\consumer\consumer.py:508: CPendingDeprecationWarning: The broker_connection_retry configuration setting will no longer determine
+whether broker connection retries are made during startup in Celery 6.0 and above.
+If you wish to retain the existing behavior for retrying connections on startup,
+you should set broker_connection_retry_on_startup to True.
+  warnings.warn(
+
+[2026-04-08 09:28:49,377: INFO/MainProcess] mingle: searching for neighbors
+[2026-04-08 09:28:50,388: INFO/MainProcess] mingle: all alone
+[2026-04-08 09:28:50,397: INFO/MainProcess] celery@JAYANARAYAN ready.
